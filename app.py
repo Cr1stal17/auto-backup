@@ -264,7 +264,7 @@ class BackupPage(ToolPage):
         self.button(_("gui.run_now"), self.run_now)
         self.button(_("gui.restore") + "…", self.restore)
         self.button(_("gui.toggle_job"), self.toggle, color="secondary")
-        self.button(_("gui.delete_job"), self.delete, color="danger")
+        self.button(_("gui.delete_job"), self.delete_job, color="danger")
         self.tree = self.make_tree({"src": (_("gui.folder_source"), 190), "dest": (_("gui.backup_dest"), 170),
                                     "sched": (_("gui.schedule"), 95), "keep": (_("gui.keep_short"), 55),
                                     "last": (_("gui.last_run"), 135), "next": (_("gui.next_run"), 135),
@@ -352,7 +352,7 @@ class BackupPage(ToolPage):
             self.sched.jobs.update(job["id"], enabled=0 if job["enabled"] else 1)
             self.refresh()
 
-    def delete(self):
+    def delete_job(self):  # not "delete": the page is a canvas, and Canvas.delete draws its background
         job = self.selected()
         if job and self.ask(_("gui.confirm_delete_job")):
             self.sched.jobs.delete(job["id"])
