@@ -1,0 +1,4 @@
+customtkinter>=5.2.2
+certifi
+pystray>=0.19
+pillow>=10

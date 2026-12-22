@@ -1,0 +1,11 @@
+{
+  "source": "C:/Users/me/Documents",
+  "dest": "D:/Backups",
+  "every": "6h",
+  "daily": null,
+  "keep": 14,
+  "exclude": ["node_modules", ".git", "__pycache__", ".tmp", "Thumbs.db"],
+  "tg_token": "",
+  "tg_chat": "",
+  "lang": "ru"
+}
